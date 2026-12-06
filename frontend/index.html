@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <div>
+                <h2>Librim</h2>
+                <p>LMS</p>
+            </div>
+        </div>
+
+        <p class="nav-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#books" class="nav-link">
+                <span>▤</span> Book Inventory
+            </a>
+            <a href="#add-book" class="nav-link">
+                <span>＋</span> Add a Book
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-icon">L</div>
+            <div>
+                <strong>Library Admin</strong>
+                <small>Management Portal</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">LIBRARY / OVERVIEW</p>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+        </header>
+
+        <section id="dashboard" class="welcome-section">
+            <div>
+                <p class="eyebrow">LIBRARY OVERVIEW</p>
+                <h2>Welcome to your library.</h2>
+                <p>Manage your collection, track your books and keep everything organised.</p>
+            </div>
+            <a href="#add-book" class="primary-link">＋ Add New Book</a>
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Books</span>
+                    <div class="stat-icon teal">▤</div>
+                </div>
+                <h2 id="total-books">0</h2>
+                <p>Books in your collection</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Unique Authors</span>
+                    <div class="stat-icon blue">✎</div>
+                </div>
+                <h2 id="total-authors">0</h2>
+                <p>Authors represented</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Latest Publication</span>
+                    <div class="stat-icon amber">◷</div>
+                </div>
+                <h2 id="latest-year">—</h2>
+                <p>Most recent publication year</p>
+            </article>
+
+        </section>
+
+        <section id="add-book" class="panel form-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">COLLECTION MANAGEMENT</p>
+                    <h2 id="form-title">Add a New Book</h2>
+                    <p>Enter the details of the book you want to register.</p>
+                </div>
+            </div>
+
+            <form id="book-form">
+                <div class="form-field">
+                    <label for="title">Book Title</label>
+                    <input type="text" id="title" placeholder="Enter book title" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="author">Author</label>
+                    <input type="text" id="author" placeholder="Enter author's name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="isbn">ISBN <span>(Optional)</span></label>
+                    <input type="text" id="isbn" placeholder="Enter ISBN">
+                </div>
+
+                <div class="form-field">
+                    <label for="year">Publication Year</label>
+                    <input type="number" id="year" placeholder="e.g. 2020" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn">Register Book</button>
+                    <button type="button" id="cancel-btn" hidden>Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="books" class="panel books-panel">
+            <div class="section-heading inventory-heading">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>Book Inventory</h2>
+                    <p>View and manage all registered books.</p>
+                </div>
+                <span class="inventory-count" id="inventory-count">0 books</span>
+            </div>
+
+            <div class="search-container">
+                <span>⌕</span>
+                <input type="text" id="search" placeholder="Search by title or author...">
+            </div>
+
+            <p id="status" role="status"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>BOOK TITLE</th>
+                            <th>AUTHOR</th>
+                            <th>ISBN</th>
+                            <th>YEAR</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-list"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            Libra Library Management System
+            <span>Powered by FastAPI & SQLite</span>
+        </footer>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
